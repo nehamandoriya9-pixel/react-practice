@@ -135,7 +135,6 @@ export default function Dashboard() {
     setOpenForm(false);
     setShowMenu(false);
     setEditingId(null);
-
     setEditTitle("");
     setEditDescription("");
     setEditDate("");
