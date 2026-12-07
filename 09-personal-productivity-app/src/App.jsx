@@ -8,6 +8,7 @@ import ProtectedRoute from './Page/protectedRoute/ProtectedRoute'
 import TaskForm from './components/tasks/TaskForm'
 import TaskList from './components/tasks/TaskList'
 import TaskCard from './components/tasks/TaskCard'
+import ArchiveTask from './components/tasks/ArchiveTask'
 
 export default function App() {
   
@@ -23,6 +24,7 @@ export default function App() {
         <Route path='/taskform' element={<TaskForm />} />
         <Route path='/tasklist' element={<TaskList />}/>
         <Route path='/taskcard' element={<TaskCard />}/>
+        <Route path='/archivetask' element={<ArchiveTask />}/>
       </Routes>
     </div>
   )

@@ -75,6 +75,7 @@ export default function Sidebar() {
               TASK ORGANIZATION
             </h2>
             <button
+            onClick={() => navigate("/archivetask")}
               className={`flex justify-center font-bold w-50 rounded-md shadow-md mx-2 p-2 ${darkMode ? "text-gray-800 bg-gray-300 hover:bg-gray-400" : "text-gray-300 bg-gray-600 hover:bg-gray-800"}`}
             >
               Archive
