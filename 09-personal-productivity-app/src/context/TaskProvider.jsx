@@ -17,6 +17,11 @@ export default function TaskProvider({children}) {
       return archiveSaved ? JSON.parse(archiveSaved) : []
     });
 
+    const [trashTask, setTrashTask] = useState(() => {
+      const trashTasks = localStorage.getItem("trashtask")
+      return trashTasks ? JSON.parse(trashTasks) : []
+    })
+
       useEffect(() => {
         localStorage.setItem("tasks", JSON.stringify(tasks))
       })
@@ -25,12 +30,16 @@ export default function TaskProvider({children}) {
         localStorage.setItem("archiveTasks", JSON.stringify(archiveTask))
       }, [archiveTask])
 
+      useEffect(() => {
+        localStorage.setItem("trashtask", JSON.stringify(trashTask))
+      },[trashTask]);
+
     const addTask = (newTask) => {
         setTasks((prevTask) => [...prevTask, newTask])
     }
 
   return (
-    <TaskContext.Provider value={{tasks, addTask, setTasks, archiveTask, setArchiveTask}}>
+    <TaskContext.Provider value={{tasks, addTask, setTasks, archiveTask, setArchiveTask, trashTask, setTrashTask}}>
         {children}
     </TaskContext.Provider>
   )

@@ -81,6 +81,7 @@ export default function Sidebar() {
               Archive
             </button>
             <button
+            onClick={() => navigate("/trashtask")}
               className={`flex justify-center mt-2 font-bold w-50 rounded-md shadow-md mx-2 p-2 ${darkMode ? "text-gray-800 bg-gray-300 hover:bg-gray-400" : "text-gray-300 bg-gray-600 hover:bg-gray-800"}`}
             >
               Trash

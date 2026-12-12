@@ -12,3 +12,13 @@ body::-webkit-scrollbar,
 #root::-webkit-scrollbar {
   display: none; /* Chrome, Safari */
 }
+
+/* Hide scrollbar but keep scrolling */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

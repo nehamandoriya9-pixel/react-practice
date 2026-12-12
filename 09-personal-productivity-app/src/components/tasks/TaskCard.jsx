@@ -17,9 +17,9 @@ export default function TaskCard() {
   const [isEditing, setIsEditing] = useState(false);
 
   const { darkMode } = useContext(ThemeContext);
-  const taskId = location.state.existingItem?.id;
-  const task =
-    tasks.find((item) => item.id === taskId) || location.state?.existingItem;
+  const taskId = location.state?.existingItem?.id;
+  const task = tasks.find((item) => item?.id === taskId);
+  console.log("task", task);
   const [editTitle, setEditTitle] = useState(task?.title || "");
   const [editDescription, setEditdescription] = useState(
     task?.description || "",
@@ -27,9 +27,9 @@ export default function TaskCard() {
   const [editCategory, setEditCategory] = useState(task?.category || "");
   const [editStatus, setEditStatus] = useState(task?.status || "");
   const [editPriority, setEditPriority] = useState(task?.priority || "");
-  const [editDate, setEditDate] = useState(task.date || "");
-  const [editDueTime, setEditDueTime] = useState(task.dueTime || "");
-  
+  const [editDate, setEditDate] = useState(task?.date || "");
+  const [editDueTime, setEditDueTime] = useState(task?.dueTime || "");
+  const [isEditStatus, setIsEditStatus] = useState(false);
 
   if (!task) {
     return (
@@ -38,6 +38,12 @@ export default function TaskCard() {
           darkMode ? "bg-gray-300" : "bg-gray-900"
         }`}
       >
+        <button
+          onClick={() => navigate("/dashboard")}
+          className="px-4 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600 transition"
+        >
+          Back
+        </button>
         <p className={darkMode ? "text-gray-800" : "text-gray-200"}>
           Task not found.
         </p>
@@ -86,14 +92,37 @@ export default function TaskCard() {
   };
 
   const handleArchive = (id) => {
-    const archiveItem = tasks.find((item) => item.id === id)
+    console.log("called");
+    const archiveItem = tasks.find((item) => item.id === id);
+    console.log("archiveItem", archiveItem);
     if (archiveItem) {
-      setArchiveTask((prev) => [...prev, archiveItem])
-      const updatedTask = tasks.filter((item) => item.id !== id)
-      setTasks(updatedTask)
-      // navigate("/archivetask")
+      setArchiveTask((prev) => [...prev, archiveItem]);
+      console.log("setArchive", setArchiveTask);
     }
-  }
+    setTasks((prev) => prev.filter((item) => item.id !== id));
+    // navigate("/archivetask")
+  };
+
+  const handleStatus = () => {
+    setIsEditStatus(!isEditStatus);
+    setEditStatus(task.status);
+    setShowMenu(false);
+  };
+
+  const handleSaveStatus = (id) => {
+    const updatedStatus = tasks.map((item) =>
+      item.id === id
+        ? {
+            ...item,
+            status: editStatus,
+          }
+        : item,
+    );
+
+    setTasks(updatedStatus);
+    setIsEditStatus(false);
+  };
+
   return (
     <div
       className={`min-h-screen flex justify-center items-center p-5 ${
@@ -117,7 +146,7 @@ export default function TaskCard() {
             Back
           </button>
         </div>
-        <div></div>
+
         <div className="space-y-5">
           <div>
             <p className="text-sm opacity-60 font-semibold">Title</p>
@@ -242,6 +271,17 @@ export default function TaskCard() {
 
           <div>
             <p className="text-sm opacity-60 font-semibold">Status</p>
+            {isEditStatus && (
+              <select
+                value={editStatus}
+                onChange={(e) => setEditStatus(e.target.value)}
+                className={`rounded-md shadow-md border font-bold p-2 ${darkMode ? "bg-gray-400/40 border-gray-300" : "bg-gray-700 border-gray-600"}`}
+              >
+                <option value="">Select status</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+              </select>
+            )}
             {isEditing ? (
               <select
                 value={editStatus}
@@ -253,7 +293,9 @@ export default function TaskCard() {
                 <option value="completed">Completed</option>
               </select>
             ) : (
-              <p className="font-semibold">{task.status}</p>
+              <p className="font-semibold">
+                {!isEditStatus ? task.status : ""}
+              </p>
             )}
           </div>
           <div>
@@ -273,6 +315,22 @@ export default function TaskCard() {
                 </button>
               </div>
             )}
+            {isEditStatus && (
+              <div className="justify-between flex">
+                <button
+                  onClick={() => handleSaveStatus(task.id)}
+                  className={`rounded-md shadow-md border font-bold p-2 ${darkMode ? "bg-gray-400/40 border-gray-300" : "bg-gray-700 border-gray-600"}`}
+                >
+                  Save
+                </button>
+                <button
+                  onClick={() => setIsEditStatus(false)}
+                  className={`rounded-md shadow-md border font-bold p-2 text-red-600 ${darkMode ? "bg-red-400/40 border-red-300" : "bg-red-700 border-red-600"}`}
+                >
+                  Cancle
+                </button>
+              </div>
+            )}
           </div>
         </div>
         <div className="mt-10 flex gap-10 justify-between">
@@ -286,21 +344,21 @@ export default function TaskCard() {
           </h2>
           <div className="gap-1 flex">
             <button
-            title="Edit Task"
+              title="Edit Task"
               onClick={handleEdit}
               className={`rounded-md shadow-md p-2 font-bold border ${darkMode ? "bg-gray-400/40 text-gray-950 border-gray-200" : "bg-gray-700/40 border-gray-700"}`}
             >
               <MdEditSquare />
             </button>
             <button
-            onClick={() => handleArchive(task.id)}
-            title="Archive Task"
+              onClick={() => handleArchive(task.id)}
+              title="Archive Task"
               className={`rounded-md shadow-md p-2 font-bold border ${darkMode ? "bg-gray-400/40 text-gray-950 border-gray-200" : "bg-gray-700/40 border-gray-700"}`}
             >
-              <IoMdArchive /> 
+              <IoMdArchive />
             </button>
             <button
-            title="Delete Task"
+              title="Delete Task"
               onClick={() => handleDelete(taskId)}
               className={`rounded-md shadow-md p-2 font-bold border ${darkMode ? "bg-gray-400/40 text-gray-950 border-gray-200" : "bg-gray-700/40 border-gray-700"}`}
             >
@@ -318,6 +376,7 @@ export default function TaskCard() {
                   className={`absolute right-0 bottom-13 z-20 w-32 rounded-lg shadow-md border p-2 space-y-1 ${darkMode ? "bg-gray-400/40 border-gray-200" : "bg-gray-600/40 border-gray-600"}`}
                 >
                   <button
+                    onClick={handleStatus}
                     className={`w-full text-left px-3 py-2 rounded-md font-bold border ${darkMode ? "bg-gray-100/40  border-gray-200 hover:bg-gray-200" : "bg-gray-500/40  border-gray-500 hover:bg-gray-500"}`}
                   >
                     Status

@@ -5,7 +5,7 @@ import { ThemeContext } from "../../context/ThemeProvider";
 import { useNavigate } from "react-router-dom";
 
 export default function ArchiveTask() {
-  const { archiveTask, tasks, setTasks, setArchiveTask } = useContext(TaskContext);
+  const { archiveTask, tasks, setTasks, setArchiveTask, setTrashTask} = useContext(TaskContext);
   const { darkMode } = useContext(ThemeContext);
   const navigate = useNavigate();
 
@@ -19,6 +19,13 @@ export default function ArchiveTask() {
   }
 
   const handlePermentalyDelete = (id) => {
+    const deletedItem = archiveTask.find((item) => item.id === id);
+    if (deletedItem) {
+      setTrashTask((prev) => [...prev, {
+        ...deletedItem,
+        previousLocation: "archive"
+      }])
+    }
     const deleteArchive = archiveTask.filter((item) => item.id !== id)
     setArchiveTask(deleteArchive)
   }

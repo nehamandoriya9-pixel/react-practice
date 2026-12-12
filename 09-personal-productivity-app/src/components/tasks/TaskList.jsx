@@ -6,7 +6,7 @@ import { HiLightBulb } from "react-icons/hi";
 import { useNavigate } from "react-router-dom";
 
 export default function TaskList() {
-  const { tasks, setTasks } = useContext(TaskContext);
+  const { tasks, setTasks, setTrashTask} = useContext(TaskContext);
   const { darkMode, toggleTheme } = useContext(ThemeContext);
   const navigate = useNavigate();
 
@@ -17,6 +17,10 @@ export default function TaskList() {
 
   const  handleDelete = (id) => {
     // console.log("called")
+    const deletedItem = tasks.find((item) => item.id === id);
+    if (deletedItem) {
+      setTrashTask((prev) => [...prev, {...deletedItem, previousLocation: "tasks"}])
+    }
     const deletedTask = tasks.filter((item) => item.id !== id)
     // console.log("deletedTask:", deletedTask)
     setTasks(deletedTask);
