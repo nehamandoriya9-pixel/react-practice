@@ -10,6 +10,8 @@ import TaskList from './components/tasks/TaskList'
 import TaskCard from './components/tasks/TaskCard'
 import ArchiveTask from './components/tasks/ArchiveTask'
 import TrashTask from './components/tasks/TrashTask'
+import Categories from './components/category/Categories'
+import CategoryCard from './components/category/CategoryCard'
 
 export default function App() {
   
@@ -27,6 +29,8 @@ export default function App() {
         <Route path='/taskcard' element={<TaskCard />}/>
         <Route path='/archivetask' element={<ArchiveTask />}/>
         <Route path='/trashtask' element={<TrashTask />}/>
+        <Route path='/categories' element={<Categories />}/>
+        <Route path='/catgory-card' element={<CategoryCard/>}/>
       </Routes>
     </div>
   )

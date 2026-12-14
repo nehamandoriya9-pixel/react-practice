@@ -10,12 +10,12 @@ export default function TaskForm() {
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("");
+  // const [category, setCategory] = useState("");
   const [priority, setPriority] = useState("");
   const [date, setDate] = useState("");
   const [dueTime, setDueTime] = useState("");
   const [status, setStatus] = useState("");
-  const {addTask} = useContext(TaskContext);
+  const {addTask, category, setCategory, categories} = useContext(TaskContext);
 
   const handleBack = (e) => {
     e.preventDefault();
@@ -48,7 +48,6 @@ export default function TaskForm() {
   const handleCancle = () => {
     navigate("/dashboard")
   }
-
   
   return (
     <div
@@ -127,11 +126,9 @@ export default function TaskForm() {
                     className={`rounded-md p-2 text-sm ${darkMode ? "bg-gray-200" : "bg-gray-700"}`}
                   >
                     <option value="">Select category</option>
-                    <option value="study">Study</option>
-                    <option value="work">Work</option>
-                    <option value="personal">Personal</option>
-                    <option value="health">Health</option>
-                    <option value="other">Other</option>
+                    {categories.map((item) => (
+                        <option key={item} value={item}>{item}</option>
+                    ))}
                   </select>
                 </div>
                 <div className="flex flex-col gap-3">

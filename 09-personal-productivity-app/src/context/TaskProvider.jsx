@@ -12,6 +12,15 @@ export default function TaskProvider({children}) {
           return null
         }
       })
+    const [category, setCategory] = useState("");
+    const categories = [
+    "study",
+    "work",
+    "health",
+    "personal",
+    "other"
+  ]
+    
     const [archiveTask, setArchiveTask] = useState(() => {
       const archiveSaved = localStorage.getItem("archiveTasks")
       return archiveSaved ? JSON.parse(archiveSaved) : []
@@ -39,7 +48,7 @@ export default function TaskProvider({children}) {
     }
 
   return (
-    <TaskContext.Provider value={{tasks, addTask, setTasks, archiveTask, setArchiveTask, trashTask, setTrashTask}}>
+    <TaskContext.Provider value={{tasks, addTask, setTasks, archiveTask, setArchiveTask, trashTask, setTrashTask, category, setCategory, categories}}>
         {children}
     </TaskContext.Provider>
   )
